@@ -60,10 +60,42 @@ print(mitjanes_dicc)
 # Protegeix TOTES les demostracions del fitxer amb __name__ == '__main__'.
 # En importar el fitxer no s'ha de mostrar cap sortida.
 # TODO: reorganitza les demostracions dels exercicis 1–3 dins de main().
-def informe_sensors(nom,lectures):
+def informe_sensor(nom,lectures):
     mitjana_sens = mitjana(lectures)
     informe = {'nom': nom, 'nombre': len(lectures), 'mitjana': mitjana_sens}
-    print(informe)
+    return informe
 
-informe_sensors('T0', [])
-
+def main():
+    print(informe_sensor('T1',[20.0, 22.0]))
+    print(informe_sensor('T2', []))
+    
+    dades = {"T1": [20.0, 22.0], "T2": [18.0], "T3": []}
+    # TODO: reutilitza la funció importada per a cada sensor.
+    mitjanes_dicc = {}
+    from sensors import mitjana #Importa únicament mitjana del mòdul de sensors
+    for sensor,lectures in dades.items():
+        mitjanes_dicc[sensor] = mitjana(lectures)
+    print(mitjanes_dicc)
+    
+    temperatures = [-10.0, 0.0, 25.0]
+    tensions_mv = [0, 3300, 5000]
+    # TODO: obtén i mostra dues llistes amb les conversions.
+    import conversions as conv
+    tensions_v = []
+    for num in tensions_mv:
+        tensions_v.append(conv.milivolts_a_volts(num))
+    print(tensions_v)
+    temperatures_kelv = []
+    for num in temperatures:
+        temperatures_kelv.append(conv.celsius_a_kelvin(num))
+    print(temperatures_kelv)
+    
+    x = 3.0
+    y = 4.0
+    # TODO: escriu les importacions i els càlculs.
+    import math as matematiques
+    modul = matematiques.sqrt(x*x + y*y)
+    print (modul)
+    
+if __name__ == '__main___':
+    main():
